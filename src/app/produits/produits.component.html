@@ -1,0 +1,119 @@
+<div class="container my-5">
+  
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold mb-1">📦 Catalogue Produits</h2>
+      <p class="text-muted">{{ produits.length }} produit(s) au total</p>
+    </div>
+    <a routerLink="/ajout" class="btn btn-primary btn-lg">
+      ➕ Nouveau produit
+    </a>
+  </div>
+
+  <!-- Barre de recherche -->
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+      <div class="input-group">
+        <span class="input-group-text bg-white border-end-0">🔍</span>
+        <input type="text" class="form-control border-start-0" 
+               placeholder="Rechercher par nom ou catégorie..." 
+               [(ngModel)]="recherche" 
+               (input)="filtrer()">
+      </div>
+    </div>
+  </div>
+
+  <!-- Grille de produits -->
+  <div class="row g-4">
+    <div class="col-md-4" *ngFor="let p of produitsAffiches">
+      <div class="card product-card h-100 border-0 shadow-sm">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <span class="badge bg-secondary">{{ p.categorieNom }}</span>
+            <span class="badge fs-6" 
+                  [class.bg-success]="p.quantite > 10" 
+                  [class.bg-warning]="p.quantite <= 10 && p.quantite > 0" 
+                  [class.bg-danger]="p.quantite === 0">
+              {{ p.quantite > 10 ? '✅ Stock' : p.quantite > 0 ? '⚠️ Faible' : '❌ Rupture' }}
+            </span>
+          </div>
+          
+          <h5 class="fw-bold mb-2">{{ p.nom }}</h5>
+          
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <span class="fs-4 fw-bold text-primary">{{ p.prix | number:'1.2-2' }} €</span>
+            <span class="text-muted">Qté: {{ p.quantite }}</span>
+          </div>
+          
+          <hr>
+          
+          <div class="d-flex justify-content-between align-items-center">
+            <small class="text-muted">💰 Stock: {{ (p.prix * p.quantite) | number:'1.0-0' }} €</small>
+            <div class="btn-group btn-group-sm">
+              <button class="btn btn-outline-warning" (click)="ouvrirModifier(p)">✏️</button>
+              <button class="btn btn-outline-danger" (click)="supprimer(p.id)">🗑️</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Message si aucun résultat -->
+  <div *ngIf="produitsAffiches.length === 0" class="text-center py-5">
+    <span class="fs-1">🔍</span>
+    <h4 class="text-muted">Aucun produit trouvé</h4>
+  </div>
+
+  <!-- MODAL DE MODIFICATION -->
+  <div class="modal fade show d-block" *ngIf="produitAmodifier" tabindex="-1" style="background: rgba(0,0,0,0.5);">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-warning">
+          <h5 class="modal-title">✏️ Modifier le produit</h5>
+          <button class="btn-close" (click)="fermerModifier()"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label fw-bold">Nom</label>
+            <input type="text" class="form-control" [(ngModel)]="produitAmodifier.nom">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold">Prix (€)</label>
+            <input type="number" class="form-control" [(ngModel)]="produitAmodifier.prix">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold">Quantité</label>
+            <input type="number" class="form-control" [(ngModel)]="produitAmodifier.quantite">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" (click)="fermerModifier()">Annuler</button>
+          <button class="btn btn-warning" (click)="enregistrerModification()">Enregistrer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION SUPPRESSION -->
+  <div class="modal fade show d-block" *ngIf="produitAsupprimer" tabindex="-1" style="background: rgba(0,0,0,0.5);">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-danger text-white">
+          <h5 class="modal-title">🗑️ Confirmer la suppression</h5>
+          <button class="btn-close btn-close-white" (click)="produitAsupprimer = null"></button>
+        </div>
+        <div class="modal-body text-center">
+          <p class="fs-5">Voulez-vous vraiment supprimer ce produit ?</p>
+          <p class="fw-bold">{{ produitAsupprimer.nom }}</p>
+          <p class="text-danger">Cette action est irréversible.</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" (click)="produitAsupprimer = null">Annuler</button>
+          <button class="btn btn-danger" (click)="confirmerSuppression()">Supprimer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

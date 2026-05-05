@@ -1,0 +1,79 @@
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      
+      <div class="card border-0 shadow-lg">
+        <div class="card-header bg-primary text-white text-center py-3">
+          <h4 class="mb-0">➕ Ajouter un Nouveau Produit</h4>
+        </div>
+        <div class="card-body p-4">
+          
+          <!-- Nom -->
+          <div class="mb-4">
+            <label class="form-label fw-bold">📝 Nom du produit</label>
+            <input type="text" class="form-control form-control-lg" 
+                   [(ngModel)]="produit.nom" 
+                   placeholder="Ex: iPhone 15 Pro">
+          </div>
+
+          <!-- Catégorie : liste déroulante -->
+          <div class="mb-4">
+            <label class="form-label fw-bold">📂 Catégorie</label>
+            <select class="form-select form-select-lg" [(ngModel)]="produit.categorieId">
+              <option value="" disabled selected>-- Choisir une catégorie --</option>
+              <option *ngFor="let c of categories" [value]="c.id">
+                {{ c.nom }}
+              </option>
+            </select>
+          </div>
+
+          <!-- Prix et Quantité -->
+          <div class="row mb-4">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">💶 Prix (€)</label>
+              <div class="input-group">
+                <input type="number" class="form-control form-control-lg" 
+                       [(ngModel)]="produit.prix" 
+                       placeholder="0.00" step="0.01" min="0">
+                <span class="input-group-text">€</span>
+              </div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">📦 Quantité</label>
+              <input type="number" class="form-control form-control-lg" 
+                     [(ngModel)]="produit.quantite" 
+                     placeholder="0" min="0">
+            </div>
+          </div>
+
+          <!-- Bouton -->
+          <button class="btn btn-success btn-lg w-100 py-3 fw-bold" (click)="ajouter()">
+            ✅ Ajouter le produit
+          </button>
+
+          <!-- Message -->
+          <div *ngIf="message" 
+               class="alert mt-4 text-center fw-bold"
+               [class.alert-success]="message.includes('✅')"
+               [class.alert-danger]="message.includes('❌')">
+            {{ message }}
+          </div>
+
+          <!-- Résumé en direct -->
+          <div *ngIf="produit.nom || produit.prix || produit.quantite || produit.categorieId" 
+               class="card bg-light mt-4 border-0">
+            <div class="card-body">
+              <h6 class="fw-bold">📋 Résumé</h6>
+              <p class="mb-1"><strong>Nom :</strong> {{ produit.nom || '—' }}</p>
+              <p class="mb-1"><strong>Catégorie :</strong> {{ getCategorieNom(produit.categorieId) || '—' }}</p>
+              <p class="mb-1"><strong>Prix :</strong> {{ produit.prix ? (produit.prix | number:'1.2-2') + ' €' : '—' }}</p>
+              <p class="mb-1"><strong>Quantité :</strong> {{ produit.quantite || '—' }}</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

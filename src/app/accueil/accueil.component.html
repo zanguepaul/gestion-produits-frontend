@@ -1,0 +1,82 @@
+<!-- Hero Section -->
+<div class="hero-section text-white text-center">
+  <div class="overlay py-5">
+    <div class="container py-5">
+      <h1 class="display-3 fw-bold mb-3">🛒 StockManager Pro</h1>
+      <p class="lead fs-4 mb-4">Gérez votre inventaire avec puissance et simplicité</p>
+      <div class="d-flex justify-content-center gap-3">
+        <a routerLink="/produits" class="btn btn-light btn-lg px-4 fw-bold">📦 Voir les produits</a>
+        <a routerLink="/ajout" class="btn btn-outline-light btn-lg px-4">➕ Nouveau produit</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Statistiques -->
+<div class="container my-5">
+  <div class="row text-center g-4">
+    <div class="col-md-4">
+      <div class="card stat-card border-0 shadow-sm h-100">
+        <div class="card-body py-4">
+          <div class="stat-icon">📦</div>
+          <h3 class="fw-bold text-primary">{{ stats.produits }}</h3>
+          <p class="text-muted mb-0">Produits en stock</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card stat-card border-0 shadow-sm h-100">
+        <div class="card-body py-4">
+          <div class="stat-icon">💰</div>
+          <h3 class="fw-bold text-success">{{ stats.valeurStock | number:'1.0-0' }} €</h3>
+          <p class="text-muted mb-0">Valeur totale du stock</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card stat-card border-0 shadow-sm h-100">
+        <div class="card-body py-4">
+          <div class="stat-icon">🏷️</div>
+          <h3 class="fw-bold text-info">{{ stats.prixMoyen | number:'1.0-0' }} €</h3>
+          <p class="text-muted mb-0">Prix moyen</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Fonctionnalités -->
+<div class="bg-light py-5">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-4">✨ Fonctionnalités</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body text-center py-4">
+            <span class="fs-1">📋</span>
+            <h5 class="fw-bold mt-3">Gestion complète</h5>
+            <p class="text-muted">Ajoutez, modifiez et supprimez vos produits en quelques clics.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body text-center py-4">
+            <span class="fs-1">🔍</span>
+            <h5 class="fw-bold mt-3">Recherche rapide</h5>
+            <p class="text-muted">Trouvez instantanément un produit grâce à la recherche intégrée.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body text-center py-4">
+            <span class="fs-1">📊</span>
+            <h5 class="fw-bold mt-3">Statistiques en direct</h5>
+            <p class="text-muted">Visualisez la valeur de votre stock et les tendances en temps réel.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
