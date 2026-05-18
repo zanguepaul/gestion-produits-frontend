@@ -3,6 +3,6 @@ export class Produit {
   nom!: string;
   prix!: number;
   quantite!: number;
-  categorieId!: number;
+  categorieId?: number;
   categorieNom?: string;
 }

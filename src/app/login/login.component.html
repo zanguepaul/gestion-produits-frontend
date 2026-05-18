@@ -1,0 +1,41 @@
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+      <div class="card border-0 shadow-lg">
+        <div class="card-header bg-dark text-white text-center py-3">
+          <h4 class="mb-0">🔐 Connexion</h4>
+        </div>
+        <div class="card-body p-4">
+          
+          <div class="mb-3">
+            <label class="form-label fw-bold">Nom d'utilisateur</label>
+            <input type="text" class="form-control form-control-lg" 
+                   [(ngModel)]="username" placeholder="admin ou user">
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label fw-bold">Mot de passe</label>
+            <input type="password" class="form-control form-control-lg" 
+                   [(ngModel)]="password" placeholder="admin ou user">
+          </div>
+
+          <button class="btn btn-dark btn-lg w-100 py-3 fw-bold" (click)="onLogin()">
+            🔓 Se connecter
+          </button>
+
+          <div *ngIf="message" class="alert alert-danger mt-3 text-center">
+            {{ message }}
+          </div>
+
+          <hr class="mt-4">
+          <p class="text-muted small text-center">
+            💡 Comptes test : <br>
+            <strong>admin/admin</strong> (tous les droits)<br>
+            <strong>user/user</strong> (lecture seule)
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

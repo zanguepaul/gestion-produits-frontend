@@ -27,16 +27,24 @@ export class AjoutProduitComponent implements OnInit {
     this.categories = this.categorieService.getCategories();
   }
 
-  getCategorieNom(id: number): string {
+  getCategorieNom(id: number | undefined): string {
+    if (!id) return '';
     const cat = this.categories.find(c => c.id === id);
     return cat ? cat.nom : '';
   }
 
   ajouter(): void {
     if (this.produit.nom && this.produit.prix && this.produit.quantite && this.produit.categorieId) {
-      this.produitService.ajouterProduit({ ...this.produit });
-      this.message = '✅ Produit ajouté avec succès !';
-      this.produit = new Produit();
+      this.produitService.ajouterProduit(this.produit).subscribe({
+        next: () => {
+          this.message = '✅ Produit ajouté avec succès !';
+          this.produit = new Produit();
+        },
+        error: (err) => {
+          console.error('Erreur ajout:', err);
+          this.message = '❌ Erreur lors de l\'ajout.';
+        }
+      });
     } else {
       this.message = '❌ Veuillez remplir tous les champs.';
     }

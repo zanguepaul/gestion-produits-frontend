@@ -1,0 +1,39 @@
+<article class="product-card">
+  <div class="card-image-wrapper">
+    <div class="card-image" [style.background]="getGradient()">
+      <span class="card-initial">{{ produit.nom.charAt(0).toUpperCase() }}</span>
+    </div>
+    <span class="category-tag">{{ produit.categorieNom || 'Général' }}</span>
+  </div>
+  
+  <div class="card-body">
+    <div class="card-header-info">
+      <h3 class="product-title">{{ produit.nom }}</h3>
+      <span class="stock-indicator" [class.in-stock]="produit.quantite > 10" 
+                                     [class.low-stock]="produit.quantite > 0 && produit.quantite <= 10"
+                                     [class.out-stock]="produit.quantite === 0">
+        <span class="dot"></span>
+        {{ produit.quantite > 10 ? 'En stock' : produit.quantite > 0 ? 'Stock limité' : 'Rupture' }}
+      </span>
+    </div>
+    
+    <div class="price-row">
+      <span class="price-value">{{ produit.prix | number:'1.2-2' }} €</span>
+      <span class="quantity-badge">{{ produit.quantite }} unités</span>
+    </div>
+    
+    <div class="stock-value-bar">
+      <div class="value-label">Valeur stock</div>
+      <div class="value-amount">{{ (produit.prix * produit.quantite) | number:'1.0-0' }} €</div>
+    </div>
+    
+    <div class="card-actions">
+      <button class="action-btn edit-btn" (click)="onModifier()">
+        <span>✏️</span> Modifier
+      </button>
+      <button class="action-btn delete-btn" (click)="onSupprimer()">
+        <span>🗑️</span> 
+      </button>
+    </div>
+  </div>
+</article>

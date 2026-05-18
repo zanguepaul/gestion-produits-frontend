@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import { ProduitService } from '../service/produit.service';
+import { Produit } from '../modele/produit.model';
 
 @Component({
   selector: 'app-accueil',
@@ -20,11 +21,15 @@ export class AccueilComponent implements OnInit {
   constructor(private produitService: ProduitService) { }
 
   ngOnInit(): void {
-    const produits = this.produitService.getProduits();
-    this.stats.produits = produits.length;
-    this.stats.valeurStock = produits.reduce((sum, p) => sum + (p.prix * p.quantite), 0);
-    this.stats.prixMoyen = produits.length > 0
-      ? produits.reduce((sum, p) => sum + p.prix, 0) / produits.length
-      : 0;
+    this.produitService.getProduits().subscribe({
+      next: (produits) => {
+        this.stats.produits = produits.length;
+        this.stats.valeurStock = produits.reduce((sum: number, p: Produit) => sum + (p.prix * p.quantite), 0);
+        this.stats.prixMoyen = produits.length > 0
+          ? produits.reduce((sum: number, p: Produit) => sum + p.prix, 0) / produits.length
+          : 0;
+      },
+      error: (err) => console.error('Erreur chargement stats:', err)
+    });
   }
 }
